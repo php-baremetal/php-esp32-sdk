@@ -2,8 +2,7 @@ name: Publish docs
 
 on:
   push:
-    # sdk: the 2.0 previews, published as v2.0.x until 2.0.0 is released (then drop it)
-    branches: [main, master, 'v*.x', sdk]
+    branches: [main, master, 'v*.x']
     tags: ['v*']
     paths:
       - 'docs/**'
@@ -40,8 +39,6 @@ jobs:
             RAW="${GITHUB_REF#refs/tags/}"
           elif [[ "${GITHUB_REF}" == refs/heads/v*.x ]]; then
             RAW="${GITHUB_REF#refs/heads/}"
-          elif [[ "${GITHUB_REF}" == refs/heads/sdk ]]; then
-            RAW="v2.0.x"
           else
             RAW="master"
           fi

@@ -1,11 +1,10 @@
 # Changelog
 
-## [2.0.0] - Unreleased (previews: 2.0.0-alpha.N)
+## [2.0.0] - 2026-12-02
 
 2.0 is a rewrite: the firmware is a Composer project built by [phpbm](https://github.com/php-baremetal/phpbm),
-and this repository is the ESP32 SDK that phpbm downloads and drives. Until 2.0.0 is released, every push to
-the `sdk` branch publishes a preview `2.0.0-alpha.N` on the `sdk-preview` pre-release, which phpbm installs by
-default. Previews are not ready for use: anything can still change.
+and this repository is the ESP32 SDK that phpbm downloads and drives. The previews (`2.0.0-alpha.N`) are
+superseded by this release.
 
 ### Changed
 - **The Waveshare and Freenove boards are in board packages.** The 9 `waveshare-*` board files moved, unchanged, to

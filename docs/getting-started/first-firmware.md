@@ -15,11 +15,6 @@ This page follows the `blink-sos` example (`04-gpio-led/blink-sos` in the exampl
 [supported list](../boards/supported-boards.md), an LED with a resistor of about 330 ohm between GPIO2 and GND,
 and phpbm with the conductor installed ([phpbm docs](https://github.com/php-baremetal/phpbm/blob/master/docs/overview.md)).
 
-<!-- @callout variant="warning" title="Preview" -->
-SDK 2.0 is available only as previews (`2.0.0-alpha.N`); phpbm reads them by default. See the
-[overview](../overview.md).
-<!-- @endcallout -->
-
 ## Install the SDK
 
 <!-- @code-block language="Bash" label="once per machine" -->

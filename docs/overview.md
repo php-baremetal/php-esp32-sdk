@@ -17,11 +17,6 @@ program you run: it is the part of the toolchain that knows the chip. It carries
 recipe that builds PHP for ESP-IDF, the runtimes and storages, and a PHP driver that phpbm calls to build,
 flash, sync and monitor.
 
-<!-- @callout variant="warning" title="Preview, not ready for use" -->
-SDK 2.0 is not released. Until it is, phpbm reads the previews built from the SDK's `sdk` branch, versions
-`2.0.0-alpha.N`, which `esp32@^2.0` accepts. Expect changes between previews and rough edges.
-<!-- @endcallout -->
-
 ## How the pieces fit
 
 | Piece | Role |

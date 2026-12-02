@@ -31,7 +31,7 @@ those files and building a real project with your checkout.
 | `driver/` | The PHP driver (`PhpBaremetal\Esp32\Driver`) and `tools/sync.py`. | phpbm |
 | `tools/release.php` | Builds the release tarball and index. | CI, you |
 | `tests/` | PHPUnit tests. | CI, you |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `preview.yml`. | GitHub |
+| `.github/workflows/` | `tests.yml`, `release.yml`, `publish-docs.yml`. | GitHub |
 | `docs/`, `assets/`, `CONTRIBUTING.md`, `AI_USAGE.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` | Documentation and project files; not part of a release. | people |
 
 The driver does not know boards or PHP minors by name: it reads whatever the descriptors under `boards/`,
@@ -150,7 +150,7 @@ from scratch.
 ## Continuous integration
 
 `.github/workflows/tests.yml` runs on every push, on pull requests, and when another workflow calls it (the
-release and preview workflows do, with the spec tag they build against).
+release workflow does, with the spec tag it builds against).
 
 | Axis | Values |
 |---|---|
@@ -159,4 +159,4 @@ release and preview workflows do, with the spec tag they build against).
 
 Each job checks out the SDK into `php-esp32-sdk` and `php-baremetal/spec` into `packages/spec`, installs
 PHP with Composer, runs `composer install` and `vendor/bin/phpunit`. `fail-fast` is off, so every cell of the
-matrix reports. See [Releases and previews](./releases.md) for what happens after the tests pass.
+matrix reports. See [Releases](./releases.md) for what happens after the tests pass.

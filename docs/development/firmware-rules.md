@@ -7,7 +7,7 @@ see_also:
   - { href: 'https://repository.php-baremetal.com/packages/php-baremetal/esp32-executor', meta: 'Library', label: 'esp32-executor' }
   - { href: 'https://repository.php-baremetal.com/packages/php-baremetal/ext-i2c', meta: 'Package', label: 'ext-i2c' }
 prev: { label: 'Adding a PHP extension or minor', href: './adding-php.md' }
-next: { label: 'Releases and previews', href: './releases.md' }
+next: { label: 'Releases', href: './releases.md' }
 ---
 
 # Writing native packages

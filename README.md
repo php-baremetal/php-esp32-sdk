@@ -7,7 +7,6 @@
 </div>
 
 <p align="center">
-  <img alt="Status: preview, not ready for use" src="https://img.shields.io/badge/status-preview%20%E2%80%94%20not%20ready%20for%20use-DC2626?style=flat-square">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/php-baremetal/php-esp32-sdk?style=flat-square&color=475569"></a>
   <img alt="PHP 8.3 | 8.4 | 8.5 | 8.6" src="https://img.shields.io/badge/PHP-8.3%20%7C%208.4%20%7C%208.5%20%7C%208.6-777BB4?style=flat-square&logo=php&logoColor=white">
   <img alt="ESP-IDF v6.1.1" src="https://img.shields.io/badge/ESP--IDF-v6.1.1-E7352C?style=flat-square&logo=espressif&logoColor=white">
@@ -17,14 +16,6 @@
 
 # PHP on ESP32
 
-> [!CAUTION]
-> **PREVIEW — NOT READY FOR USE.**
->
-> This branch is a preview of the 2.0 SDK. It is not released, not stable and not meant for real
-> projects: anything (boards, options, the project format, the package APIs) can still change without
-> notice, and a build can fail or misbehave on the board. Use it only to try things out and report
-> problems. If you need something that works today, stay on the 1.x firmware (tag `v1.5.0`).
-
 The ESP32 SDK of [php-baremetal](https://repository.php-baremetal.com): it runs the real, unmodified PHP
 engine on ESP32-S3 and ESP32-P4 boards. You do not use this repository directly:
 [phpbm](https://github.com/php-baremetal/phpbm) downloads a release of it, and your project picks it with
@@ -32,9 +23,7 @@ engine on ESP32-S3 and ESP32-P4 boards. You do not use this repository directly:
 
 > [!NOTE]
 > 2.0 is a rewrite: the firmware is now a Composer project built by phpbm, and hardware features are
-> packages from the registry. Until 2.0.0 is released, phpbm installs the previews built from the
-> [`sdk`](https://github.com/php-baremetal/php-esp32-sdk/tree/sdk) branch (`2.0.0-alpha.N`). The 1.x
-> firmware is in the `v1.5.0` and older tags.
+> packages from the registry. The 1.x firmware is in the `v1.5.0` and older tags.
 
 ## Quick start
 

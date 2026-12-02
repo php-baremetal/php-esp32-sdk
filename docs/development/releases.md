@@ -1,6 +1,6 @@
 ---
 eyebrow: 'SDK development'
-lede:    'A release is a tarball, its checksum and a version index, built by tools/release.php. Tags build releases; pushes to the sdk branch build previews until 2.0.0 is out.'
+lede:    'A release is a tarball, its checksum and a version index, built by tools/release.php. Each version tag builds a release.'
 see_also:
   - { href: './working-on-the-sdk.md', meta: 'SDK development' }
   - { href: 'https://github.com/php-baremetal/phpbm/blob/master/docs/guide/sdks.md', meta: 'phpbm', label: 'SDKs and phpbm.lock' }
@@ -9,7 +9,7 @@ prev: { label: 'Writing native packages', href: './firmware-rules.md' }
 next: { label: 'No next page', href: '#' }
 ---
 
-# Releases and previews
+# Releases
 
 Releases are immutable: a published version is never rebuilt with different contents, a fix is a new version.
 `tools/release.php` enforces it, and the workflows call it.
@@ -93,8 +93,7 @@ read from somewhere else (another directory, an URL) are made absolute, so they 
 <!-- @callout variant="note" title="The REGISTRY_TOKEN secret" -->
 `REGISTRY_TOKEN` is a repository secret holding a registry token with the **SDK refresh** ability
 (`sdk:refresh`). An administrator creates it on repository.php-baremetal.com under Deploy Tokens, with only
-that ability and no repositories, and saves the token shown once as the secret. `preview.yml` uses the same
-secret: the registry shows the latest preview while there is no stable release.
+that ability and no repositories, and saves the token shown once as the secret.
 <!-- @endcallout -->
 
 <!-- @callout variant="note" title="Set SPEC_REF before tagging" -->
@@ -111,29 +110,10 @@ git tag v2.0.0 && git push origin v2.0.0
 ```
 <!-- @endcode-block -->
 
-## preview.yml
-
-Until 2.0.0 is released, every push to the `sdk` branch (and a manual run) publishes a preview. phpbm reads
-these previews by default, so `esp32@^2.0` resolves to them.
-
-- The tests run first, against `SPEC_REF`.
-- The version is `2.0.0-alpha.<run number>` of the workflow.
-- The previous `index.json` is downloaded from the `sdk-preview` release when it exists, and
-  `tools/release.php` merges the new version into it with `--base-url` pointing at
-  `releases/download/sdk-preview`: the index lists every preview so far, and each tarball stays downloadable.
-- The assets go to the `sdk-preview` pre-release, never the latest one, named `SDK preview (latest <version>)`.
-- Runs are serialised (`concurrency: preview`, no cancelling), so two pushes cannot overwrite each other's index.
-- Like a stable release, it then asks the package registry to refresh the SDK (same step, same
-  `REGISTRY_TOKEN` secret). The registry reads the `sdk-preview` index only while the latest release has no
-  `index.json` or no stable version, so after 2.0.0 the call just keeps the stable release.
-
-Once v2.0.0 is out, delete `.github/workflows/preview.yml` and the `sdk-preview` release; the default index of
-phpbm moves back to `releases/latest/download/index.json`.
-
 ## How phpbm reads the index
 
-phpbm reads `index.json` from the pattern `https://github.com/php-baremetal/php-{name}-sdk/releases/download/sdk-preview/index.json`
-(the previews; after 2.0.0, `releases/latest/download/index.json`), with `{name}` the SDK name. It picks the
+phpbm reads `index.json` from the pattern `https://github.com/php-baremetal/php-{name}-sdk/releases/latest/download/index.json`,
+with `{name}` the SDK name (phpbm 0.4.2 and older read the 2.0 previews from `releases/download/sdk-preview/index.json`). It picks the
 highest version that satisfies the project's constraint, downloads the `url`, checks the `sha256`, and
 unpacks it into `~/.phpbm/sdks/esp32/<version>`. `PHPBM_SDK_INDEX` replaces the pattern, and accepts a local path or a
 `file://` URL; a relative `url` in the index is resolved against the index's own location.

@@ -43,4 +43,4 @@
   - [Adding a board or chip](./development/adding-a-board.md)
   - [Adding a PHP extension or minor](./development/adding-php.md)
   - [Writing native packages](./development/firmware-rules.md)
-  - [Releases and previews](./development/releases.md)
+  - [Releases](./development/releases.md)
