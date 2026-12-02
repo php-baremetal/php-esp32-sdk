@@ -96,6 +96,9 @@ superseded by this release.
   and the new `Io\Poll` API on ESP-IDF's `poll()`. Without `php-date`, `Io\Poll\Context::wait()` takes only a
   `null` timeout; as on 8.5, the WHATWG URL parser is not built (`Uri\WhatWg\Url`, `UrlBuilder::build()` and
   `url_percent_encode()` throw). `phpbm init` writes the newest release, now 8.6.0.
+  PHP 8.6's engine calls OPcache for partial function application, so with 8.6 the SDK always links OPcache, as
+  PHP itself does; without php-baremetal/php-opcache it stays disabled (`opcache.enable=0`), with no cache and no
+  PSRAM reserved for it.
 - Board `waveshare-esp32-s3-touch-lcd-5b` (Waveshare ESP32-S3-Touch-LCD-5B): 1024 x 600 RGB panel at a pixel
   clock of 26 MHz (29.8 Hz; a margin under 26.67 MHz, the highest measured that loses no bounce refill on this
   board) with two framebuffers and 6 bounce rows, QIO flash, Wi-Fi buffers in PSRAM, GT911 touch, CH422G expander;

@@ -841,6 +841,10 @@ final class BuildInputs
             $header .= sprintf("#define PHPBM_PHP_EXT_%s 1\n", self::name($extension->name));
             $extensionsKb += $extension->resolve($plan->options)['startupKb'];
         }
+        foreach (PhpExtensions::linkedOnly($plan) as $name) {
+            // Linked because the engine needs it, not asked for: boot.c keeps it disabled.
+            $header .= sprintf("#define PHPBM_PHP_LINKED_%s 1\n", self::name($name));
+        }
         $startupKb = $plan->php->startupKb ?? throw new SpecException("sdk.json php.{$plan->php->minor}: 'startup-kb' is required by the esp32 driver");
         // Persistent PSRAM of the engine and of the optional extensions at startup (memory.c budgets it).
         $header .= sprintf("#define PHPBM_PHP_STARTUP_KB %d\n#define PHPBM_PHP_EXT_STARTUP_KB %d\n", $startupKb, $extensionsKb);

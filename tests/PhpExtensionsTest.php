@@ -215,4 +215,42 @@ final class PhpExtensionsTest extends TestCase
         $this->expectExceptionMessage("php extensions 'base' and 'fake' define HAVE_BASE differently");
         PhpExtensions::fromPlan(self::plan([], [self::extension('base'), self::extension('fake', ['defines' => ['HAVE_BASE' => 2]])]));
     }
+
+    /** @param list<PhpExtension> $extensions */
+    private static function planFor(string $minor, array $extensions = []): BuildPlan
+    {
+        $plan = Plans::plan();
+        return new BuildPlan($plan->projectDir, $plan->manifest, $plan->sdk, $plan->board, $plan->chip, $plan->runtime, $plan->storage,
+            $plan->sdk->descriptor->release($minor), $plan->phpSourceDir, [], [], $plan->buildDir, false, $plan->options, $extensions);
+    }
+
+    public function test_php_8_6_always_links_opcache(): void
+    {
+        $plan = self::planFor('8.6');
+        self::assertSame(['opcache'], PhpExtensions::linkedOnly($plan));
+        self::assertSame(['opcache'], array_map(static fn (PhpExtension $e): string => $e->name, PhpExtensions::compiled($plan)));
+        $header = (new \ReflectionMethod(BuildInputs::class, 'optionsHeader'))->invoke(null, $plan, '', '');
+        self::assertStringContainsString("#define PHPBM_PHP_LINKED_OPCACHE 1\n", $header);
+        self::assertStringNotContainsString('PHPBM_PHP_EXT_OPCACHE', $header);
+    }
+
+    public function test_php_8_6_with_php_opcache_links_it_once_and_enables_it(): void
+    {
+        $plan = self::planFor('8.6');
+        $opcache = $plan->sdk->phpExtension('8.6', 'opcache');
+        self::assertNotNull($opcache);
+        $plan = self::planFor('8.6', [$opcache]);
+        self::assertSame([], PhpExtensions::linkedOnly($plan));
+        self::assertCount(1, PhpExtensions::compiled($plan));
+        $header = (new \ReflectionMethod(BuildInputs::class, 'optionsHeader'))->invoke(null, $plan, '', '');
+        self::assertStringContainsString("#define PHPBM_PHP_EXT_OPCACHE 1\n", $header);
+        self::assertStringNotContainsString('PHPBM_PHP_LINKED_OPCACHE', $header);
+    }
+
+    public function test_php_8_5_does_not_link_opcache_unless_asked(): void
+    {
+        $plan = self::planFor('8.5');
+        self::assertSame([], PhpExtensions::linkedOnly($plan));
+        self::assertSame([], PhpExtensions::compiled($plan));
+    }
 }

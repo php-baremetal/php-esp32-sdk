@@ -132,6 +132,13 @@ static void phpbm_opcache_ini(HashTable *ini)
     /* The clock may be unset (1970), which would make every script look too new to cache. */
     phpbm_ini_set(ini, "opcache.file_update_protection", "0");
 }
+#elif PHPBM_PHP_LINKED_OPCACHE
+/* PHP 8.6+ links OPcache for the engine; without php-baremetal/php-opcache it stays off (no cache, no PSRAM). */
+static void phpbm_opcache_ini(HashTable *ini)
+{
+    phpbm_ini_set(ini, "opcache.enable", "0");
+    phpbm_ini_set(ini, "opcache.enable_cli", "0");
+}
 #endif
 
 /* The embed SAPI's startup with phpbm's own module (board_pins.c) as the additional module: it starts after the
@@ -158,7 +165,7 @@ static void phpbm_ini_defaults(HashTable *ini)
 #if PHPBM_PHP_EXT_SESSION
     phpbm_session_setup(ini);
 #endif
-#if PHPBM_PHP_EXT_OPCACHE
+#if PHPBM_PHP_EXT_OPCACHE || PHPBM_PHP_LINKED_OPCACHE
     phpbm_opcache_ini(ini);
 #endif
 }

@@ -137,7 +137,7 @@ final readonly class Packages
         usort($specs, static fn (PackageSpec $a, PackageSpec $b): int => strcmp($a->name, $b->name));
         $extensionDependencies = [];
         $extensionEntries = [];
-        foreach ($plan->phpExtensions as $extension) {
+        foreach (PhpExtensions::compiled($plan) as $extension) {
             if ($extension->idfDependencies !== []) {
                 $extensionDependencies[$extension->name] = $extension->idfDependencies;
             }

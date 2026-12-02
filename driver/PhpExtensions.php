@@ -14,6 +14,44 @@ final readonly class PhpExtensions
     public const TABLE = 'php_extensions.c';
 
     /**
+     * Optional extensions linked from a PHP minor on even when no package asks for them, with the first minor.
+     * PHP 8.6's engine calls OPcache (Zend/zend_partial.c); without php-baremetal/php-opcache it stays disabled.
+     */
+    public const ALWAYS_LINKED = ['opcache' => '8.6'];
+
+    /**
+     * The extensions compiled into the firmware, in registration order: the project's, then the always-linked
+     * ones of its PHP minor that it does not ask for.
+     *
+     * @return list<PhpExtension>
+     */
+    public static function compiled(BuildPlan $plan): array
+    {
+        $extensions = $plan->phpExtensions;
+        $names = array_map(static fn (PhpExtension $e): string => $e->name, $extensions);
+        foreach (self::linkedOnly($plan) as $name) {
+            if (!in_array($name, $names, true)) {
+                $extensions[] = $plan->sdk->phpExtension($plan->php->minor, $name)
+                    ?? throw new SpecException("php/{$plan->php->minor}/extensions/{$name}.json is required: PHP {$plan->php->minor} always links {$name}");
+            }
+        }
+        return $extensions;
+    }
+
+    /** @return list<string> the always-linked extensions of the plan's PHP minor that the project does not ask for */
+    public static function linkedOnly(BuildPlan $plan): array
+    {
+        $asked = array_map(static fn (PhpExtension $e): string => $e->name, $plan->phpExtensions);
+        $names = [];
+        foreach (self::ALWAYS_LINKED as $name => $since) {
+            if (version_compare($plan->php->minor, $since, '>=') && !in_array($name, $asked, true)) {
+                $names[] = $name;
+            }
+        }
+        return $names;
+    }
+
+    /**
      * @param list<PhpExtension>       $extensions registration order
      * @param list<string>             $sources    absolute paths
      * @param list<string>             $includeDirs absolute paths
@@ -37,7 +75,8 @@ final readonly class PhpExtensions
         $defines = [];
         $owners = [];
         $idfRequires = [];
-        foreach ($plan->phpExtensions as $extension) {
+        $extensions = self::compiled($plan);
+        foreach ($extensions as $extension) {
             $where = "php/{$extension->minor}/extensions/{$extension->name}.json";
             $build = $extension->resolve($plan->options);
             $files = [];
@@ -92,7 +131,7 @@ final readonly class PhpExtensions
         $idfRequires = array_values(array_unique($idfRequires));
         sort($idfRequires, SORT_STRING);
 
-        return new self($plan->phpExtensions, array_keys($sources), array_keys($includeDirs), $defines, $idfRequires);
+        return new self($extensions, array_keys($sources), array_keys($includeDirs), $defines, $idfRequires);
     }
 
     /** @return list<string> */
