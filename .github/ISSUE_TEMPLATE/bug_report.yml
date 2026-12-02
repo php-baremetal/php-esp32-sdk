@@ -73,7 +73,7 @@ body:
     attributes:
       label: Environment
       description: phpbm version (`phpbm --version`), ESP-IDF version, and host OS.
-      placeholder: "phpbm 0.4.1, ESP-IDF v6.1.1, Ubuntu 24.04"
+      placeholder: "phpbm 1.0.0, ESP-IDF v6.1.1, Ubuntu 24.04"
   - type: checkboxes
     id: checks
     attributes:
