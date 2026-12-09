@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **Deleting a build no longer changes files outside it.** When the driver deleted a folder (`build/idf` on `phpbm
+  build --clean` or after a change of target, SDK or ESP-IDF, `build/sdkconfig`, ESP-IDF on a reinstall), it made
+  every symbolic link inside writable before removing it, and that changed what the link points to: a folder outside
+  the build could lose its access permission and stop the next build. A link is now removed without touching its
+  target.
+
 ## [2.0.0] - 2026-12-02
 
 2.0 is a rewrite: the firmware is a Composer project built by [phpbm](https://github.com/php-baremetal/phpbm),
